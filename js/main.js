@@ -144,9 +144,18 @@ document.addEventListener('DOMContentLoaded', () => {
             autoExpand();
         };
 
-        messageArea.addEventListener('input', updateCounter);
+        const autoExpand = () => {
+            messageArea.style.height = 'auto';
+            messageArea.style.height = `${messageArea.scrollHeight}px`;
+        };
+
+        messageArea.addEventListener('input', () => {
+            updateCounter();
+            autoExpand();
+        });
         // Call immediately to handle page load or browser restore state
         updateCounter();
+        autoExpand();
     }
 
     const inputWrappers = document.querySelectorAll('.input-wrapper');
