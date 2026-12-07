@@ -87,8 +87,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     top: 0,
                     behavior: prefersReducedMotion ? 'auto' : 'smooth'
                 });
-                const homeSection = document.getElementById('home');
-                if (homeSection) homeSection.focus();
+                const focusTarget = document.getElementById('home') || document.getElementById('main-content');
+                if (focusTarget) focusTarget.focus();
             });
         }
     }
